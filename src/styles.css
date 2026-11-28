@@ -55,7 +55,7 @@ html.lenis body {
   overflow: clip;
 }
 
-/* arrow cursor, hotspot 6 4 is the tip; links and buttons get a blue one */
+/* custom cursors: hotspots sit on the arrow tip (6 4) and the hand's fingertip (11 3) */
 html {
   cursor: url("/assets/cursors/arrow.svg") 6 4, auto;
 }
@@ -65,7 +65,7 @@ button,
 [role="button"],
 summary,
 label[for] {
-  cursor: url("/assets/cursors/arrow-link.svg") 6 4, pointer;
+  cursor: url("/assets/cursors/hand.svg") 11 3, pointer;
 }
 
 body {
