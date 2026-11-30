@@ -1,6 +1,6 @@
 import type { Project } from '@/types'
 
-// the first three projects show on the home page; images and links are optional
+// the home carousel and /projects follow this order; images and links are optional
 export const projects: Project[] = [
   {
     slug: 'rainguard',
@@ -12,7 +12,10 @@ export const projects: Project[] = [
     ],
     number: '01',
     title: 'RainGuard',
-    label: 'Capstone · Team lead',
+    category: 'Capstone',
+    shortRole: 'team lead',
+    year: '2026',
+    summary: 'Community flood monitoring with forecasts, a live risk map and push alerts.',
     description:
       'A community flood monitoring system for Barangay Quiling, with weather forecasts, GPS-tagged reports, a live risk map and push alerts.',
     result: 'Cut 3-hour forecast error by up to 18% with an XGBoost model.',
@@ -44,7 +47,10 @@ export const projects: Project[] = [
     ],
     number: '02',
     title: 'Konektado',
-    label: 'Hackathon · Front-end dev',
+    category: 'Hackathon',
+    shortRole: 'front-end developer',
+    year: '2026',
+    summary: 'AI-powered marketplace connecting customers with skilled local workers.',
     description:
       'An AI-powered service marketplace that connects customers with skilled local workers. I built the mobile interface for both the customer and worker flows.',
     result: '3rd Runner-Up of 40 teams, Top 10 finalist.',
@@ -74,7 +80,9 @@ export const projects: Project[] = [
     ],
     number: '03',
     title: 'Tingi',
-    label: 'Personal · In progress',
+    category: 'Mobile app',
+    shortRole: 'full-stack developer',
+    summary: 'Point-of-sale app for our family’s sari-sari store. In progress.',
     description:
       "A point-of-sale app built for our family's sari-sari store. It records sales, tracks stock down to per-piece tingi and keeps each customer's utang.",
     result: 'Android app works offline. Cloud sync and the website are next.',
@@ -103,7 +111,9 @@ export const projects: Project[] = [
     ],
     number: '04',
     title: 'Coffee Lens',
-    label: 'Computer vision · ML',
+    category: 'Machine learning',
+    shortRole: 'computer vision & ML',
+    summary: 'Image classifier that identifies coffee bean roast levels.',
     description:
       'An image classifier that identifies coffee bean roast levels (green, light and medium) from photos, trained on a dataset I cleaned and preprocessed.',
     tags: ['Python', 'scikit-learn', 'Image classification'],
@@ -118,7 +128,9 @@ export const projects: Project[] = [
     ],
     number: '05',
     title: 'Horologe',
-    label: 'Full-stack web',
+    category: 'Web system',
+    shortRole: 'full-stack web developer',
+    summary: 'E-commerce store for luxury timepieces on a PHP backend.',
     description:
       'An e-commerce store for luxury timepieces with product listings, search filtering and a cart, running on a PHP backend.',
     result: 'Normalized MySQL schema for inventory, accounts and sales.',
