@@ -16,8 +16,8 @@ import Footer from '@/sections/Footer'
 import FullToolkit from '@/sections/FullToolkit'
 import GitHubActivity from '@/sections/GitHubActivity'
 import Hero from '@/sections/Hero'
+import HowIWork from '@/sections/HowIWork'
 import Navbar from '@/sections/Navbar'
-import Toolkit from '@/sections/Toolkit'
 import Work from '@/sections/Work'
 
 function App() {
@@ -27,7 +27,7 @@ function App() {
   useEffect(() => startSmoothScroll(), [])
 
   return (
-    <div className="min-h-screen overflow-hidden border-t-4 border-slate-800 bg-white text-slate-950 transition-colors dark:bg-[#111318] dark:text-slate-100">
+    <div className="min-h-screen overflow-x-clip border-t-4 border-slate-800 dark:border-neutral-800 bg-white text-slate-950 transition-colors dark:bg-black dark:text-neutral-100">
       <Navbar darkMode={darkMode} onToggleTheme={toggleTheme} />
       <ClickSpark color={darkMode ? '#e2e8f0' : '#334155'} />
 
@@ -47,7 +47,7 @@ function App() {
             <Hero darkMode={darkMode} />
             <Experience />
             <Work />
-            <Toolkit />
+            <HowIWork darkMode={darkMode} />
             <Education />
             <Certifications />
             <Events />

@@ -32,7 +32,7 @@ export default function ImageCarousel({ images, title, href }: ImageCarouselProp
   }
 
   return (
-    <div className="group dot-pattern relative aspect-video overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+    <div className="group dot-pattern relative aspect-video overflow-hidden rounded-lg bg-slate-100 dark:bg-neutral-800">
       <div
         className="carousel-track flex size-full snap-x snap-mandatory overflow-x-auto"
         ref={trackRef}

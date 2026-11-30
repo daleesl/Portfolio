@@ -9,8 +9,8 @@ export default function Education() {
         <p className={`${eyebrow} mb-8`}>Education</p>
       </AnimatedContent>
       <TimelineItem date="2023 – 2027" title="Bachelor of Science in Information Technology" titleId="edu-title">
-        <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">Polytechnic University of the Philippines</p>
-        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">Santo Tomas Branch, Batangas</p>
+        <p className="mt-1.5 text-sm text-slate-600 dark:text-neutral-400">Polytechnic University of the Philippines</p>
+        <p className="mt-0.5 text-sm text-slate-600 dark:text-neutral-400">Santo Tomas Branch, Batangas</p>
       </TimelineItem>
     </section>
   )

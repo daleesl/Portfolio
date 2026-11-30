@@ -35,7 +35,7 @@ export default function Events() {
         </div>
         {showEventsPage && (
           <a
-            className="inline-flex min-h-11 shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-neutral-400 dark:hover:text-white"
             href={eventsHref}
           >
             View all <ChevronRight size={14} />

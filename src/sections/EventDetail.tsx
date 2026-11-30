@@ -22,9 +22,9 @@ const smallTileSpan = (count: number, index: number) => {
 // Back to the events page once it is linked; until then, back to the events on the home page.
 const back = showEventsPage ? { href: eventsHref, label: 'All events' } : { href: '/#events', label: 'Back to home' }
 
-const backLink = 'inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
+const backLink = 'inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-neutral-400 dark:hover:text-white'
 const textLink = 'inline-flex min-h-11 items-center gap-1.5 hover:text-sky-700 dark:hover:text-sky-400'
-const tile = 'relative overflow-hidden rounded-xl bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-slate-800'
+const tile = 'relative overflow-hidden rounded-xl bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-neutral-800'
 
 function EventPhotos({ event, onOpen }: { event: PortfolioEvent; onOpen: (index: number) => void }) {
   const shown = event.photos.slice(0, gridCount)
@@ -32,7 +32,7 @@ function EventPhotos({ event, onOpen }: { event: PortfolioEvent; onOpen: (index:
 
   if (shown.length === 0) {
     return (
-      <p className="dot-pattern rounded-lg bg-slate-100 px-5 py-10 text-center font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+      <p className="dot-pattern rounded-lg bg-slate-100 px-5 py-10 text-center font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:bg-neutral-800 dark:text-neutral-400">
         Photos coming soon
       </p>
     )
@@ -63,7 +63,7 @@ function EventPhotos({ event, onOpen }: { event: PortfolioEvent; onOpen: (index:
       </div>
       {event.photos.length > 1 && (
         <button
-          className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-neutral-400 dark:hover:text-white"
           type="button"
           onClick={() => onOpen(0)}
         >
@@ -103,8 +103,8 @@ export default function EventDetail({ slug }: { slug: string }) {
           {event.badge && <Badge className="">{event.badge}</Badge>}
         </div>
         <h1 className="mt-4 font-pixel text-4xl leading-tight font-normal md:text-5xl" id="event-title">{event.title}</h1>
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{event.role}</p>
-        <p className="mt-5 max-w-[640px] text-lg leading-8 font-light text-slate-600 dark:text-slate-400">{event.description}</p>
+        <p className="mt-3 text-sm text-slate-600 dark:text-neutral-300">{event.role}</p>
+        <p className="mt-5 max-w-[640px] text-lg leading-8 font-light text-slate-600 dark:text-neutral-400">{event.description}</p>
 
         {(project || links.length > 0) && (
           <div className="mt-4 flex flex-wrap gap-x-6 font-mono text-[11px] font-medium uppercase tracking-wide">
@@ -127,7 +127,7 @@ export default function EventDetail({ slug }: { slug: string }) {
 
       {next && (
         <section className={`${container} py-12`} aria-label="Next event">
-          <a className="group flex items-center justify-between gap-6 border-y border-slate-200 py-7 dark:border-slate-800" href={eventHref(next.slug)}>
+          <a className="group flex items-center justify-between gap-6 border-y border-slate-200 py-7 dark:border-neutral-800" href={eventHref(next.slug)}>
             <span>
               <span className={`${eyebrow} block`}>Next event</span>
               <span className="mt-2 block font-pixel text-2xl md:text-3xl">{next.title}</span>

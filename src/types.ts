@@ -5,8 +5,12 @@ export type Project = {
   slug: string
   number: string
   title: string
-  label: string
   role: string
+  // short versions for the home carousel card
+  category: string
+  shortRole: string
+  year?: string
+  summary: string
   description: string
   result?: string
   highlights: string[]
@@ -78,6 +82,4 @@ export type ToolCategory = {
 
 export type ToolRow = {
   tools: Tool[]
-  duration: number
-  reverse?: boolean
 }

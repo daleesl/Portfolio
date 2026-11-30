@@ -45,6 +45,16 @@ export function scrollToElement(target: Element, smooth: boolean) {
   lenis.scrollTo(target, { immediate: !smooth })
 }
 
+// glide to a page height, for scroll-driven sections
+export function scrollToY(top: number) {
+  if (!lenis) {
+    window.scrollTo({ top, behavior: 'smooth' })
+    return
+  }
+  lenis.resize()
+  lenis.scrollTo(top)
+}
+
 export function scrollToTop() {
   if (!lenis) {
     window.scrollTo({ top: 0, behavior: 'instant' })

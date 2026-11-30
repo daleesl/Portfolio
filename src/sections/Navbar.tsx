@@ -22,8 +22,8 @@ export default function Navbar({ darkMode, onToggleTheme }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 backdrop-blur-md transition-all duration-300 dark:border-white/10 ${
         isScrolled
-          ? 'bg-white/80 shadow-lg shadow-slate-900/5 dark:bg-[#111318]/80 dark:shadow-black/25'
-          : 'bg-white/90 dark:bg-[#111318]/90'
+          ? 'bg-white/80 shadow-lg shadow-slate-900/5 dark:bg-black/80 dark:shadow-black/25'
+          : 'bg-white/90 dark:bg-black/90'
       }`}
     >
       <nav className={`${container} flex min-h-16 items-center`} aria-label="Primary navigation">
@@ -36,15 +36,15 @@ export default function Navbar({ darkMode, onToggleTheme }: NavbarProps) {
           />
         </a>
 
-        <div className="flex font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <div className="flex font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-neutral-400">
           <a className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white" href="/#work">Work</a>
           <a className="hidden min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white min-[470px]:inline-flex" href="/#education">Education</a>
           <a className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white" href="/#contact">Contact</a>
         </div>
 
-        <div className="ml-3 flex items-center gap-2 before:h-7 before:w-px before:bg-slate-200 dark:before:bg-slate-800 sm:ml-4">
+        <div className="ml-3 flex items-center gap-2 before:h-7 before:w-px before:bg-slate-200 dark:before:bg-neutral-800 sm:ml-4">
           <button
-            className="grid size-11 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:hover:bg-slate-800 dark:hover:text-white"
+            className="grid size-11 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:hover:bg-neutral-800 dark:hover:text-white"
             type="button"
             onClick={onToggleTheme}
             aria-label={darkMode ? 'Use light theme' : 'Use dark theme'}
