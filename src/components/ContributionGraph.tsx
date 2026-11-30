@@ -9,14 +9,14 @@ const apiUrl = (username: string) => `https://github-contributions-api.jogruber.
 
 // Square colour for each activity level (0 = none, 4 = most), in light and dark mode: GitHub's own greens.
 const levelClass = [
-  'bg-slate-100 dark:bg-slate-800',
+  'bg-slate-100 dark:bg-neutral-800',
   'bg-[#9be9a8] dark:bg-[#0e4429]',
   'bg-[#40c463] dark:bg-[#006d32]',
   'bg-[#30a14e] dark:bg-[#26a641]',
   'bg-[#216e39] dark:bg-[#39d353]',
 ]
 
-const cell = 'size-[10px] rounded-[3px]'
+const cell = 'aspect-square w-full rounded-[3px]'
 const weekdayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 const emptyWeeks = 53
 
@@ -33,7 +33,7 @@ function toWeeks(days: Day[]) {
 // A month name above the first week column that starts in that month.
 function monthLabels(weeks: (Day | null)[][]) {
   let lastMonth = -1
-  return weeks.map((week) => {
+  const labels = weeks.map((week) => {
     const first = week.find((day) => day !== null)
     if (!first) return ''
     const date = new Date(`${first.date}T00:00:00`)
@@ -41,6 +41,9 @@ function monthLabels(weeks: (Day | null)[][]) {
     lastMonth = date.getMonth()
     return date.toLocaleDateString('en-US', { month: 'short' })
   })
+  // a sliver of a month at the start would run into the next name
+  if (labels.slice(1, 3).some(Boolean)) labels[0] = ''
+  return labels
 }
 
 const describe = (day: Day) => {
@@ -79,7 +82,7 @@ export default function ContributionGraph({ username, profileUrl }: { username: 
 
   if (state.status === 'error') {
     return (
-      <p className="rounded-xl border border-dashed border-slate-300 px-5 py-8 text-center text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">
+      <p className="rounded-xl border border-dashed border-slate-300 px-5 py-8 text-center text-sm text-slate-600 dark:border-neutral-700 dark:text-neutral-400">
         Couldn't load contributions right now.{' '}
         <a className="font-medium underline underline-offset-4 hover:text-sky-700 dark:hover:text-sky-400" href={profileUrl} target="_blank" rel="noreferrer">
           See them on GitHub
@@ -90,13 +93,13 @@ export default function ContributionGraph({ username, profileUrl }: { username: 
 
   const weeks = state.status === 'ready' ? toWeeks(state.days) : Array.from({ length: emptyWeeks }, () => Array<null>(7).fill(null))
   const months = state.status === 'ready' ? monthLabels(weeks) : []
-  const columns = { gridTemplateColumns: `repeat(${weeks.length}, 10px)` }
+  const columns = { gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }
 
   return (
-    <div className="rounded-xl border border-dashed border-slate-300 p-4 sm:p-5 dark:border-slate-700">
+    <div className="rounded-xl border border-dashed border-slate-300 p-4 sm:p-5 dark:border-neutral-700">
       <div className="flex justify-end">
         <a
-          className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-slate-700 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+          className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-slate-700 transition-colors hover:text-slate-950 dark:text-neutral-300 dark:hover:text-white"
           href={profileUrl}
           target="_blank"
           rel="noreferrer"
@@ -115,21 +118,21 @@ export default function ContributionGraph({ username, profileUrl }: { username: 
 
       <div className="mt-2 overflow-x-auto pb-1" ref={scrollRef}>
         <div
-          className={`flex w-max gap-2 ${state.status === 'loading' ? 'animate-pulse' : ''}`}
+          className={`flex w-full min-w-[715px] gap-2 ${state.status === 'loading' ? 'animate-pulse' : ''}`}
           role="img"
           aria-label={state.status === 'ready' ? `${state.total} GitHub contributions in the last year` : 'Loading GitHub contributions'}
         >
-          <div className="grid grid-rows-7 gap-[3px] pt-5 font-mono text-[9px] leading-[10px] text-slate-500 dark:text-slate-400" aria-hidden="true">
+          <div className="grid grid-rows-7 items-center gap-[3px] pt-5 font-mono text-[9px] leading-[10px] text-slate-500 dark:text-neutral-400" aria-hidden="true">
             {weekdayLabels.map((label, index) => <span key={index}>{label}</span>)}
           </div>
 
-          <div aria-hidden="true">
-            <div className="grid h-5 gap-[3px] font-mono text-[9px] text-slate-500 dark:text-slate-400" style={columns}>
+          <div className="flex-1" aria-hidden="true">
+            <div className="grid h-5 gap-[3px] font-mono text-[9px] text-slate-500 dark:text-neutral-400" style={columns}>
               {months.map((month, index) => (
-                <span className="whitespace-nowrap" key={index}>{month}</span>
+                <span className="min-w-0 whitespace-nowrap" key={index}>{month}</span>
               ))}
             </div>
-            <div className="grid grid-flow-col grid-rows-7 gap-[3px]" style={columns}>
+            <div className="grid grid-flow-col grid-rows-[repeat(7,auto)] gap-[3px]" style={columns}>
               {weeks.flatMap((week, weekIndex) =>
                 Array.from({ length: 7 }, (_, dayIndex) => {
                   const day = week[dayIndex]

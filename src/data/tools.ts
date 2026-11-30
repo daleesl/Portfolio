@@ -30,10 +30,9 @@ import {
 } from 'react-icons/si'
 import type { Tool, ToolCategory, ToolRow } from '@/types'
 
-// each row scrolls in the marquee, duration is seconds per loop
+// every tool, with its icon and colour set once
 export const toolRows: ToolRow[] = [
   {
-    duration: 70,
     tools: [
       { name: 'JavaScript', icon: SiJavascript, color: '#E8C900' },
       { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
@@ -48,8 +47,6 @@ export const toolRows: ToolRow[] = [
     ],
   },
   {
-    duration: 85,
-    reverse: true,
     tools: [
       { name: 'Flutter', icon: SiFlutter, color: '#02569B' },
       { name: 'React', icon: SiReact, color: '#4FC3E8' },
@@ -65,7 +62,6 @@ export const toolRows: ToolRow[] = [
     ],
   },
   {
-    duration: 78,
     tools: [
       { name: 'XGBoost', icon: Network, color: '#189FDD' },
       { name: 'scikit-learn', icon: SiScikitlearn, color: '#F7931E' },
@@ -101,6 +97,14 @@ export const toolCategories: ToolCategory[] = [
   },
   { title: 'Machine Learning & AI', tools: pick('XGBoost', 'scikit-learn', 'pandas', 'Jupyter', 'OpenAI API') },
   { title: 'Design & Tools', tools: pick('Figma', 'Git', 'GitHub') },
+]
+
+// the grey icon groups in the home hero
+export const stackGroups: ToolCategory[] = [
+  { title: 'Mobile', tools: pick('Flutter', 'React Native (Expo)', 'Android Studio') },
+  { title: 'Web', tools: pick('React', 'TypeScript', 'Tailwind CSS', 'Vite', 'PHP') },
+  { title: 'Backend & Data', tools: pick('Node.js', 'FastAPI', 'Firebase', 'Supabase', 'MySQL', 'Google Cloud Run') },
+  { title: 'ML & AI', tools: pick('Python', 'scikit-learn', 'pandas', 'Jupyter', 'OpenAI API') },
 ]
 
 // project card tag logos keyed by tag text; leave color off for black ones

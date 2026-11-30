@@ -23,7 +23,7 @@ function CertificationItem({ cert, titleId, onPreview }: { cert: Certification; 
         <div className="flex shrink-0 gap-2">
           {images.map((image, index) => (
             <button
-              className="group relative h-44 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700"
+              className="group relative h-44 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-neutral-700"
               style={{ aspectRatio: previewRatio[image.shape] }}
               type="button"
               onClick={() => onPreview(index)}
@@ -40,18 +40,18 @@ function CertificationItem({ cert, titleId, onPreview }: { cert: Certification; 
       )}
 
       <div className="min-w-0 flex-[1_1_260px]">
-        <p className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <p className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-neutral-400">
           {cert.date}
-          <span className="rounded-full border border-slate-300 px-2 py-0.5 text-[10px] text-slate-600 dark:border-slate-600 dark:text-slate-300">
+          <span className="rounded-full border border-slate-300 px-2 py-0.5 text-[10px] text-slate-600 dark:border-neutral-600 dark:text-neutral-300">
             {cert.kind}
           </span>
         </p>
         <h3 className="mt-2 text-xl font-semibold" id={titleId}>{cert.title}</h3>
-        <p className="mt-1.5 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-1.5 flex items-center gap-2 text-sm text-slate-600 dark:text-neutral-400">
           {Logo && <Logo className="size-5 shrink-0" style={{ color: cert.logoColor }} aria-hidden="true" />}
           {cert.issuer}
         </p>
-        {cert.detail && <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">{cert.detail}</p>}
+        {cert.detail && <p className="mt-0.5 text-sm text-slate-600 dark:text-neutral-400">{cert.detail}</p>}
         {isFile ? (
           <a className={linkClass} href={cert.link.href} target="_blank" rel="noreferrer">
             {cert.link.label} <ArrowUpRight size={14} />

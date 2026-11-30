@@ -8,7 +8,7 @@ export default function EventsPage() {
   return (
     <section className={`${container} pt-8 pb-20`} aria-labelledby="events-page-title">
       <a
-        className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+        className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-slate-500 transition-colors hover:text-slate-950 dark:text-neutral-400 dark:hover:text-white"
         href="/#events"
       >
         <ArrowLeft size={16} /> Back to home
@@ -17,7 +17,7 @@ export default function EventsPage() {
       <h1 className="mt-6 font-pixel text-[44px] leading-none font-normal md:text-6xl" id="events-page-title">
         Events
       </h1>
-      <p className="mt-5 max-w-[640px] text-lg leading-8 font-light text-slate-600 dark:text-slate-400">
+      <p className="mt-5 max-w-[640px] text-lg leading-8 font-light text-slate-600 dark:text-neutral-400">
         Hackathons, presentations and features, plus the people I built things with.
       </p>
 

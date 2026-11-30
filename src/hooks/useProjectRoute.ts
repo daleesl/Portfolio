@@ -9,6 +9,12 @@ export const toolkitHref = '/toolkit'
 export const eventsHref = '/events'
 export const eventHref = (slug: string) => `${eventsHref}/${slug}`
 
+// open a page from code; the fake popstate makes the hook re-read the url
+export function navigateTo(href: string) {
+  window.history.pushState(null, '', href)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 export type Route =
   | { page: 'home' }
   | { page: 'projects' }

@@ -13,19 +13,19 @@ export default function EventCard({ event }: { event: PortfolioEvent }) {
 
   return (
     <a
-      className="group flex flex-col rounded-2xl border border-dashed border-slate-300 p-2.5 transition-colors hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-500"
+      className="group flex flex-col rounded-2xl border border-dashed border-slate-300 p-2.5 transition-colors hover:border-slate-400 dark:border-neutral-700 dark:hover:border-neutral-500"
       href={eventHref(event.slug)}
     >
       {cover ? (
         <div className="grid grid-cols-3 gap-1.5">
           <img
-            className="col-span-3 aspect-video w-full rounded-[10px] bg-slate-100 object-cover dark:bg-slate-800"
+            className="col-span-3 aspect-video w-full rounded-[10px] bg-slate-100 object-cover dark:bg-neutral-800"
             src={cover.src}
             alt={cover.caption}
             loading="lazy"
           />
           {strip.map((photo, index) => (
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800" key={photo.src}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-slate-100 dark:bg-neutral-800" key={photo.src}>
               <img className="size-full object-cover" src={photo.src} alt="" loading="lazy" />
               {hidden > 0 && index === strip.length - 1 && (
                 <span className="absolute inset-0 grid place-items-center bg-slate-950/60 font-mono text-xs text-white">
@@ -36,7 +36,7 @@ export default function EventCard({ event }: { event: PortfolioEvent }) {
           ))}
         </div>
       ) : (
-        <p className="dot-pattern grid aspect-video place-items-center rounded-[10px] bg-slate-100 font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+        <p className="dot-pattern grid aspect-video place-items-center rounded-[10px] bg-slate-100 font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:bg-neutral-800 dark:text-neutral-400">
           Photos coming soon
         </p>
       )}
@@ -47,7 +47,7 @@ export default function EventCard({ event }: { event: PortfolioEvent }) {
           {event.badge && <Badge className="">{event.badge}</Badge>}
         </div>
         <h3 className="text-lg leading-snug font-semibold">{event.title}</h3>
-        <p className="text-sm leading-6 text-slate-600 dark:text-slate-400">{event.summary}</p>
+        <p className="text-sm leading-6 text-slate-600 dark:text-neutral-400">{event.summary}</p>
       </div>
     </a>
   )
