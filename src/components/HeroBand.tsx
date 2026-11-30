@@ -30,13 +30,13 @@ export default function HeroBand({ darkMode }: { darkMode: boolean }) {
         </p>
       </div>
 
-      <dl className={`relative flex flex-wrap gap-x-8 gap-y-5 border-l-3 border-slate-400 px-4 py-1 text-center dark:border-neutral-500 ${halo}`}>
+      <dl className={`relative grid w-full grid-cols-3 gap-2 border-l-3 border-slate-400 px-3 py-1 md:flex md:w-auto md:gap-x-8 md:px-4 text-center dark:border-neutral-500 ${halo}`}>
         {stats.map((stat) => (
           <div className="flex flex-col items-center gap-2" key={stat.label}>
-            <dt className="order-2 max-w-24font-mono text-[10px] font-semibold tracking-[0.16em] text-slate-600 uppercase dark:text-neutral-300">
+            <dt className="order-2 max-w-24font-mono text-[9px] font-semibold tracking-[0.1em] md:text-[10px] md:tracking-[0.16em] text-slate-600 uppercase dark:text-neutral-300">
               {stat.label}
             </dt>
-            <dd className="text-[32px] leading-none font-medium">{stat.value}</dd>
+            <dd className="text-[26px] leading-none font-medium md:text-[32px]">{stat.value}</dd>
           </div>
         ))}
       </dl>

@@ -16,7 +16,7 @@ const tiltDegrees = 12
 const swipeMinPx = 40
 const maxBadges = 4
 
-const card = 'absolute top-2.5 left-1/2 flex h-120 w-[min(360px,calc(100vw_-_4rem))] flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-[radial-gradient(circle_at_50%_0%,var(--color-slate-100),var(--color-white)_65%)] px-[22px] pt-4 pb-[22px] text-slate-950 brightness-[calc(1_-_var(--depth)*0.05)] transition-[transform,filter,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950 motion-reduce:transition-none dark:border-neutral-800 dark:bg-[radial-gradient(circle_at_50%_0%,#1f1f1f,#050505_65%)] dark:text-neutral-100 dark:brightness-[calc(1_-_var(--depth)*0.35)] dark:focus-visible:outline-white'
+const card = 'absolute top-2.5 left-1/2 flex h-[clamp(290px,78vw,338px)] w-[min(58vw,250px)] md:h-120 md:w-[360px] flex-col overflow-hidden rounded-[14px] border border-slate-200 bg-[radial-gradient(circle_at_50%_0%,var(--color-slate-100),var(--color-white)_65%)] px-3.5 pt-3 pb-3.5 md:px-[22px] md:pt-4 md:pb-[22px] text-slate-950 brightness-[calc(1_-_var(--depth)*0.05)] transition-[transform,filter,opacity] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950 motion-reduce:transition-none dark:border-neutral-800 dark:bg-[radial-gradient(circle_at_50%_0%,#1f1f1f,#050505_65%)] dark:text-neutral-100 dark:brightness-[calc(1_-_var(--depth)*0.35)] dark:focus-visible:outline-white'
 
 // keeps your place when you come back from a case study
 let lastActive = 0
@@ -32,7 +32,7 @@ function CardFace({ project }: { project: Project }) {
 
   return (
     <>
-      <span className="-mx-1.5 mb-5 flex items-center gap-1.5 font-mono text-[11px] text-slate-500 dark:text-neutral-400">
+      <span className="-mx-0.5 mb-3 flex md:-mx-1.5 md:mb-5 items-center gap-1.5 font-mono text-[11px] text-slate-500 dark:text-neutral-400">
         {[0, 1, 2].map((dot) => (
           <span className="size-[9px] rounded-full bg-slate-300 dark:bg-neutral-700" aria-hidden="true" key={dot} />
         ))}
@@ -44,7 +44,7 @@ function CardFace({ project }: { project: Project }) {
         <span>{project.year}</span>
       </span>
 
-      <span className="mt-1.5 self-end font-pixel text-[72px] leading-none text-slate-200 dark:text-neutral-800" aria-hidden="true">
+      <span className="mt-1.5 self-end font-pixel text-[40px] leading-none md:text-[72px] text-slate-200 dark:text-neutral-800" aria-hidden="true">
         {project.number}
       </span>
 
@@ -54,7 +54,7 @@ function CardFace({ project }: { project: Project }) {
 
           return (
             <span
-              className="-ml-[7px] grid size-8 place-items-center rounded-full border border-slate-200 bg-white text-slate-500 dark:border-neutral-800 dark:bg-black dark:text-neutral-400"
+              className="-ml-[7px] grid size-7 md:size-8 place-items-center rounded-full border border-slate-200 bg-white text-slate-500 dark:border-neutral-800 dark:bg-black dark:text-neutral-400"
               title={tag}
               key={tag}
             >
@@ -64,11 +64,11 @@ function CardFace({ project }: { project: Project }) {
         })}
       </span>
 
-      <h3 className="mt-[22px] text-[29px] leading-[1.1]" id={`carousel-${project.slug}-title`}>{project.title}</h3>
-      <p className="mt-3.5 text-sm leading-[1.6] text-slate-600 dark:text-neutral-400" id={`carousel-${project.slug}-summary`}>
+      <h3 className="mt-3 text-xl leading-[1.1] md:mt-[22px] md:text-[29px]" id={`carousel-${project.slug}-title`}>{project.title}</h3>
+      <p className="mt-2 line-clamp-3 text-xs leading-[1.55] md:mt-3.5 md:line-clamp-none md:text-sm md:leading-[1.6] text-slate-600 dark:text-neutral-400" id={`carousel-${project.slug}-summary`}>
         {project.summary}
       </p>
-      <span className="mt-7 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-neutral-400">
+      <span className="mt-3 flex items-center gap-2 text-[9px] md:mt-7 md:text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-neutral-400">
         View project <ArrowUpRight size={12} aria-hidden="true" />
       </span>
     </>
@@ -165,7 +165,7 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
     <div role="group" aria-roledescription="carousel" aria-label="Project carousel" onKeyDown={handleKeyDown}>
       {/* breaks out of the container for the side cards, 8px short of the edges to clear the scrollbar */}
       <div
-        className="relative mx-[calc(50%_-_min(50vw_-_8px,600px))] h-125 touch-pan-y touch-pinch-zoom select-none overflow-x-clip perspective-[1400px]"
+        className="relative mx-[calc(50%_-_min(50vw_-_8px,600px))] h-[calc(clamp(290px,78vw,338px)_+_1.375rem)] md:h-125 touch-pan-y touch-pinch-zoom select-none overflow-x-clip perspective-[1400px]"
         onPointerDown={startSwipe}
         onPointerUp={endSwipe}
         onPointerCancel={() => {
@@ -175,7 +175,7 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
       >
         {projects.map((project, index) => (
           <a
-            className={card}
+            className={index === active ? `${card} card-glare` : card}
             style={cardStyle(loopOffset(index, active, total))}
             href={caseStudyHref(project.slug)}
             ref={(element) => {

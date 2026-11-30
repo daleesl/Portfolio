@@ -12,6 +12,12 @@
         document.documentElement.classList.add('dark')
       }
     </script>
+    <style>
+      /* black behind the page while the styles are still loading */
+      html.dark {
+        background: #000;
+      }
+    </style>
     <meta
       name="description"
       content="Portfolio of Dale Lee, an IT student at PUP Santo Tomas who builds web and mobile apps."
@@ -35,6 +41,18 @@
     <title>Dale Lee — Developer Portfolio</title>
   </head>
   <body>
+    <!-- first visit starts black, then pixels away (see lib/pixelTransition.ts) -->
+    <div id="intro-cover" aria-hidden="true" style="position: fixed; inset: 0; z-index: 100; background: #000"></div>
+    <script>
+      try {
+        var cover = document.getElementById('intro-cover')
+        if (sessionStorage.getItem('dale-intro-seen') || matchMedia('(prefers-reduced-motion: reduce)').matches) cover.remove()
+        // never leave the page covered if the app fails to load
+        else setTimeout(function () { if (!cover.dataset.playing) cover.remove() }, 6000)
+      } catch {
+        document.getElementById('intro-cover').remove()
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

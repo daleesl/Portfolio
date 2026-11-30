@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import ClickSpark from '@/components/ClickSpark'
 import { useProjectRoute } from '@/hooks/useProjectRoute'
 import { useTheme } from '@/hooks/useTheme'
+import { playIntro } from '@/lib/pixelTransition'
 import { startSmoothScroll } from '@/lib/smoothScroll'
 import AllProjects from '@/sections/AllProjects'
 import CaseStudy from '@/sections/CaseStudy'
@@ -25,6 +26,7 @@ function App() {
   const route = useProjectRoute()
 
   useEffect(() => startSmoothScroll(), [])
+  useEffect(() => playIntro(), [])
 
   return (
     <div className="min-h-screen overflow-x-clip border-t-4 border-slate-800 dark:border-neutral-800 bg-white text-slate-950 transition-colors dark:bg-black dark:text-neutral-100">

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "rainguard-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "serve@14.2.4", "-s", "C:\\Users\\dalea\\AppData\\Local\\Temp\\claude\\7c2b33aa375ddefd\\d91d7ffe-4d22-4568-b1c2-16824a79d579\\scratchpad\\rainguard-web", "-l", "5000"],
+      "port": 5000
+    }
+  ]
+}

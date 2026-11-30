@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { pixelTransition } from '@/lib/pixelTransition'
 
 // Only set when the visitor picks a theme with the toggle (index.html reads it too, before the page draws).
 const storageKey = 'dale-theme-choice'
@@ -28,18 +29,10 @@ export function useTheme() {
     document.documentElement.classList.toggle('dark', darkMode)
   }, [darkMode])
 
-  // Wipes the new theme in from the top where View Transitions are supported (animation in styles.css).
   const toggleTheme = () => {
     const next = !darkMode
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     saveChoice(next)
-
-    if (!('startViewTransition' in document) || reduceMotion) {
-      setDarkMode(next)
-      return
-    }
-
-    document.startViewTransition(() => {
+    pixelTransition(() => {
       document.documentElement.classList.toggle('dark', next)
       flushSync(() => setDarkMode(next))
     })

@@ -7,13 +7,13 @@ type GraphState = { status: 'loading' } | { status: 'ready'; total: number; days
 // GitHub's own API needs a secret token, so the daily counts come from a free public service instead.
 const apiUrl = (username: string) => `https://github-contributions-api.jogruber.de/v4/${username}?y=last`
 
-// Square colour for each activity level (0 = none, 4 = most), in light and dark mode: GitHub's own greens.
+// Square shade for each activity level (0 = none, 4 = most), black and white like the rest of the site.
 const levelClass = [
-  'bg-slate-100 dark:bg-neutral-800',
-  'bg-[#9be9a8] dark:bg-[#0e4429]',
-  'bg-[#40c463] dark:bg-[#006d32]',
-  'bg-[#30a14e] dark:bg-[#26a641]',
-  'bg-[#216e39] dark:bg-[#39d353]',
+  'bg-slate-100 dark:bg-neutral-900',
+  'bg-slate-300 dark:bg-neutral-700',
+  'bg-slate-400 dark:bg-neutral-500',
+  'bg-slate-600 dark:bg-neutral-400',
+  'bg-slate-900 dark:bg-white',
 ]
 
 const cell = 'aspect-square w-full rounded-[3px]'
@@ -149,6 +149,14 @@ export default function ContributionGraph({ username, profileUrl }: { username: 
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="mt-3 flex items-center justify-end gap-1 font-mono text-[10px] text-slate-500 dark:text-neutral-400" aria-hidden="true">
+        <span className="mr-1">Less</span>
+        {levelClass.map((level) => (
+          <span className={`size-[10px] rounded-[3px] ${level}`} key={level} />
+        ))}
+        <span className="ml-1">More</span>
       </div>
     </div>
   )

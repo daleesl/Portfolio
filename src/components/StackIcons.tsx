@@ -15,7 +15,7 @@ export default function StackIcons() {
               <li key={name}>
                 {/* a button so keyboard focus and taps show the name too */}
                 <button
-                  className="group relative grid size-8 place-items-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 focus:bg-slate-100 focus:text-slate-950 focus-visible:outline-2 focus-visible:outline-sky-500 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white dark:focus:bg-neutral-800 dark:focus:text-white"
+                  className="group relative grid size-7 place-items-center rounded-md md:size-8 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 focus:bg-slate-100 focus:text-slate-950 focus-visible:outline-2 focus-visible:outline-sky-500 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white dark:focus:bg-neutral-800 dark:focus:text-white"
                   type="button"
                   aria-label={name}
                 >

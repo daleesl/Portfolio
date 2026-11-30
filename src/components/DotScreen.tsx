@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import { drawingHeight, drawingMask, drawingWidth } from '@/lib/processDrawings'
 import { pushDots, settleDot, waterDot, type WaterDot } from '@/lib/waterPush'
 
+// phones have no hover, so small screens draw a bit stronger
+const smallWidth = 500
+const smallBoost = 1.7
 const gap = 6
 // dark dots on white look fainter, so light mode gets more weight
 const lightAlpha = 2.4
@@ -73,7 +76,7 @@ export default function DotScreen({ step, darkMode }: { step: number; darkMode: 
         }
 
         settleDot(cell)
-        context.globalAlpha = Math.min(1, alpha * strength)
+        context.globalAlpha = Math.min(1, alpha * strength * (width < smallWidth ? smallBoost : 1))
         size *= scale
         context.fillRect(cell.x + cell.dx - size / 2, cell.y + cell.dy - size / 2, size, size)
       }
