@@ -116,13 +116,20 @@ export default function HowIWork({ darkMode }: { darkMode: boolean }) {
               <div className="absolute inset-x-[5px] top-[5px] border-t border-dashed border-slate-300 dark:border-neutral-700" />
               <div
                 className="absolute top-[5px] left-[5px] h-px bg-slate-950 transition-[width] duration-500 dark:bg-white"
-                style={{ width: `${(active * 100) / total}%` }}
+                style={{ width: `calc((100% - 11px) * ${active / (total - 1)})` }}
               />
-              <ol className="grid grid-cols-7">
+              {/* middle steps sit centred on their dot, the first and last hug the edges */}
+              <ol className="relative h-11 md:h-13">
                 {processSteps.map((item, index) => (
-                  <li key={item.title}>
+                  <li
+                    className={`absolute top-0 ${index === 0 ? '' : index === total - 1 ? '-translate-x-full' : '-translate-x-1/2'}`}
+                    style={{
+                      left: `calc((100% - 11px) * ${index / (total - 1)} + ${index === 0 ? 0 : index === total - 1 ? 11 : 5.5}px)`,
+                    }}
+                    key={item.title}
+                  >
                     <button
-                      className="relative flex min-h-11 w-full flex-col items-start gap-2 text-left md:min-h-13 md:gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+                      className={`flex min-h-11 min-w-10 flex-col gap-2 whitespace-nowrap md:min-h-13 md:gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${index === 0 ? 'items-start' : index === total - 1 ? 'items-end' : 'items-center'}`}
                       type="button"
                       onClick={() => showStep(index)}
                       aria-current={index === active ? 'step' : undefined}

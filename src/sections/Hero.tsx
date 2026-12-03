@@ -2,7 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import { MdVerified } from 'react-icons/md'
 import HeroBand from '@/components/HeroBand'
 import StackIcons from '@/components/StackIcons'
-import { resumeUrl, socialLinks } from '@/data/profile'
+import { resumeUrl } from '@/data/profile'
 import { toolkitHref } from '@/hooks/useProjectRoute'
 import { container } from '@/lib/ui'
 
@@ -33,9 +33,15 @@ export default function Hero({ darkMode }: { darkMode: boolean }) {
                 <MdVerified className="relative size-full text-sky-500" aria-hidden="true" />
               </span>
             </div>
-            <p className="font-mono text-xs leading-5 text-slate-600 md:flex md:items-center md:gap-1 md:text-sm dark:text-neutral-400">
-              web dev · mobile dev · machine learning
-              <span className="terminal-cursor ml-1 inline-block h-4 w-2 bg-sky-500" aria-hidden="true" />
+            <p className="font-mono text-xs leading-5 text-slate-600 md:text-sm dark:text-neutral-400">
+              {/* non-breaking spaces keep each part whole when the line wraps */}
+              <span>
+                full-stack developer&nbsp;· web&nbsp;· mobile&nbsp;·{' '}
+                <span className="whitespace-nowrap">
+                  machine learning
+                  <span className="terminal-cursor ml-1 inline-block h-4 w-2 align-middle bg-sky-500" aria-hidden="true" />
+                </span>
+              </span>
             </p>
           </div>
         </div>
@@ -65,7 +71,7 @@ export default function Hero({ darkMode }: { darkMode: boolean }) {
             <HeroBand darkMode={darkMode} />
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7">
             <a
               className="inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-slate-950 px-5.5 text-[15px] font-medium text-white transition hover:-translate-y-0.5 hover:shadow-lg dark:bg-neutral-100 dark:text-neutral-950"
               href={resumeUrl}
@@ -74,20 +80,6 @@ export default function Hero({ darkMode }: { darkMode: boolean }) {
             >
               View Resume <ChevronRight size={16} />
             </a>
-            <span className="mx-1.5 h-7 w-px bg-slate-200 dark:bg-neutral-800" />
-            {socialLinks.map(({ label, href, icon: Icon, hover }) => (
-              <a
-                className={`grid size-11 place-items-center text-slate-500 transition hover:-translate-y-0.5 dark:text-neutral-400 ${hover}`}
-                key={label}
-                href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel="noreferrer"
-                aria-label={label}
-                title={label}
-              >
-                <Icon size={20} />
-              </a>
-            ))}
           </div>
         </div>
       </div>

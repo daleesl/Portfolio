@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import AnimatedContent from '@/components/AnimatedContent'
 import ProjectCarousel from '@/components/ProjectCarousel'
-import { projects } from '@/data/projects'
+import { featuredProjects } from '@/data/projects'
 import { allProjectsHref } from '@/hooks/useProjectRoute'
 import { eyebrow, section } from '@/lib/ui'
 
@@ -16,7 +16,7 @@ export default function Work() {
       </AnimatedContent>
 
       <AnimatedContent>
-        <ProjectCarousel projects={projects} />
+        <ProjectCarousel projects={featuredProjects} />
       </AnimatedContent>
 
       <AnimatedContent className="mt-10 flex justify-center">

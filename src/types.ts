@@ -6,7 +6,7 @@ export type Project = {
   number: string
   title: string
   role: string
-  // short versions for the home carousel card
+  // short versions for the project card
   category: string
   shortRole: string
   year?: string
@@ -20,6 +20,10 @@ export type Project = {
   // Every screen, shown on the case study page.
   screens?: { src: string; label: string }[]
   screenType?: 'phone' | 'web'
+  // Card picture: two phone screens, or one web page shown edge to edge.
+  preview?: string[]
+  // A line on the case study that links to an event.
+  eventNote?: { text: string; eventSlug: string }
   links?: { label: string; href: string }[]
 }
 

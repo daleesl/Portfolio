@@ -1,12 +1,13 @@
 import { ChevronRight, Mail } from 'lucide-react'
-import { FaLinkedin } from 'react-icons/fa'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import AnimatedContent from '@/components/AnimatedContent'
-import { email, linkedinUrl } from '@/data/profile'
+import { email, githubUrl, linkedinUrl } from '@/data/profile'
 import { eyebrow, section } from '@/lib/ui'
 
 const contactCards = [
   { label: 'Email', value: email, href: `mailto:${email}`, icon: Mail },
   { label: "Let's connect", value: 'LinkedIn', href: linkedinUrl, icon: FaLinkedin },
+  { label: 'GitHub', value: 'daleesl', href: githubUrl, icon: FaGithub },
 ]
 
 export default function Contact() {

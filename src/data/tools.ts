@@ -1,5 +1,4 @@
 import { Database, Network, ScanEye, Webhook } from 'lucide-react'
-import { BsOpenai } from 'react-icons/bs'
 import {
   SiAndroidstudio,
   SiBootstrap,
@@ -13,6 +12,7 @@ import {
   SiGit,
   SiGithub,
   SiGooglecloud,
+  SiGooglegemini,
   SiHtml5,
   SiJavascript,
   SiJupyter,
@@ -28,6 +28,7 @@ import {
   SiTypescript,
   SiVite,
 } from 'react-icons/si'
+import { VscVscode } from 'react-icons/vsc'
 import type { Tool, ToolCategory, ToolRow } from '@/types'
 
 // every tool, with its icon and colour set once
@@ -66,11 +67,12 @@ export const toolRows: ToolRow[] = [
       { name: 'XGBoost', icon: Network, color: '#189FDD' },
       { name: 'scikit-learn', icon: SiScikitlearn, color: '#F7931E' },
       { name: 'pandas', icon: SiPandas, color: '#E70488' },
-      { name: 'OpenAI API', icon: BsOpenai },
+      { name: 'Gemini API', icon: SiGooglegemini, color: '#8E75B2' },
       { name: 'Git', icon: SiGit, color: '#F05032' },
       { name: 'GitHub', icon: SiGithub },
       { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
       { name: 'Android Studio', icon: SiAndroidstudio, color: '#3DDC84' },
+      { name: 'VS Code', icon: VscVscode, color: '#007ACC' },
       { name: 'Jupyter', icon: SiJupyter, color: '#F37626' },
     ],
   },
@@ -95,16 +97,16 @@ export const toolCategories: ToolCategory[] = [
     title: 'Backend & Database',
     tools: pick('Node.js', 'FastAPI', 'REST APIs', 'Firebase', 'Supabase', 'MySQL', 'Google Cloud Run'),
   },
-  { title: 'Machine Learning & AI', tools: pick('XGBoost', 'scikit-learn', 'pandas', 'Jupyter', 'OpenAI API') },
-  { title: 'Design & Tools', tools: pick('Figma', 'Git', 'GitHub') },
+  { title: 'Machine Learning & AI', tools: pick('XGBoost', 'scikit-learn', 'pandas', 'Jupyter', 'Gemini API') },
+  { title: 'Design & Tools', tools: pick('Figma', 'VS Code', 'Git', 'GitHub') },
 ]
 
 // the grey icon groups in the home hero
 export const stackGroups: ToolCategory[] = [
   { title: 'Mobile', tools: pick('Flutter', 'React Native (Expo)', 'Android Studio') },
-  { title: 'Web', tools: pick('React', 'TypeScript', 'Tailwind CSS', 'Vite', 'PHP') },
+  { title: 'Web', tools: pick('React', 'TypeScript', 'Tailwind CSS', 'Vite', 'PHP', 'VS Code') },
   { title: 'Backend & Data', tools: pick('Node.js', 'FastAPI', 'Firebase', 'Supabase', 'MySQL', 'Google Cloud Run') },
-  { title: 'ML & AI', tools: pick('Python', 'scikit-learn', 'pandas', 'Jupyter', 'OpenAI API') },
+  { title: 'ML & AI', tools: pick('Python', 'scikit-learn', 'pandas', 'Jupyter', 'Gemini API') },
 ]
 
 // project card tag logos keyed by tag text; leave color off for black ones
@@ -117,7 +119,6 @@ export const techIcons: Record<string, Pick<Tool, 'icon'> & { color?: string }> 
   'React Native': { icon: SiReact, color: '#4FC3E8' },
   TypeScript: { icon: SiTypescript, color: '#3178C6' },
   'Node.js': { icon: SiNodedotjs, color: '#5FA04E' },
-  'OpenAI API': { icon: BsOpenai },
   Python: { icon: SiPython, color: '#3776AB' },
   'scikit-learn': { icon: SiScikitlearn, color: '#F7931E' },
   'Image classification': { icon: ScanEye, color: '#64748B' },
@@ -127,4 +128,5 @@ export const techIcons: Record<string, Pick<Tool, 'icon'> & { color?: string }> 
   Bootstrap: { icon: SiBootstrap, color: '#7952B3' },
   Expo: { icon: SiExpo },
   Supabase: { icon: SiSupabase, color: '#3FCF8E' },
+  'Gemini API': { icon: SiGooglegemini, color: '#8E75B2' },
 }

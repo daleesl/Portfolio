@@ -1,27 +1,31 @@
 import type { Project } from '@/types'
 
-// the home carousel and /projects follow this order; images and links are optional
+// /projects follows this order; pictures and links are optional
 export const projects: Project[] = [
   {
     slug: 'rainguard',
     role: 'Lead System Architect & Team Lead',
     highlights: [
-      'Led the design and development of the system, bringing together weather forecasts, GPS-tagged reports, an interactive risk map and push notifications.',
-      'Integrated a Python FastAPI service running an XGBoost rainfall model.',
-      'Developed a React admin dashboard and Firebase backend for resident verification, report moderation and alerts.',
+      'The Flutter mobile app: sign-up with email verification or Google, weather home screen, emergency info and help.',
+      'A community map with flood hazard layers and GPS-tagged reports with photos.',
+      'Push notifications for new reports and alerts, using Firebase Cloud Functions.',
+      'A React admin dashboard to verify residents, moderate reports and send alerts.',
+      'A Python FastAPI service running an XGBoost rainfall model.',
     ],
     number: '01',
     title: 'RainGuard',
     category: 'Capstone',
     shortRole: 'team lead',
     year: '2026',
-    summary: 'Community flood monitoring with forecasts, a live risk map and push alerts.',
+    summary: 'A flood warning app that uses machine learning to predict rainfall, with a live risk map and alerts.',
     description:
-      'A community flood monitoring system for Barangay Quiling, with weather forecasts, GPS-tagged reports, a live risk map and push alerts.',
+      'A mobile app that helps residents of Barangay Quiling, Talisay prepare for floods. A machine learning model predicts incoming rainfall, while residents check the weather, view hazard areas on a map, report flooding with a photo and location, and get notified. Officials review reports and send alerts from a web dashboard.',
     result: 'Cut 3-hour forecast error by up to 18% with an XGBoost model.',
     tags: ['Flutter', 'Firebase', 'FastAPI', 'XGBoost', 'React'],
     images: ['/assets/images/rainguard-1.jpg', '/assets/images/rainguard-2.jpg'],
     screenType: 'phone',
+    preview: ['/assets/images/rainguard/home.jpg', '/assets/images/rainguard/map.jpg'],
+    eventNote: { text: 'MDRRMC Talisay featured our visit', eventSlug: 'rainguard-mdrrmc-talisay' },
     screens: [
       { src: '/assets/images/rainguard/onboarding.jpg', label: 'Onboarding' },
       { src: '/assets/images/rainguard/signup.jpg', label: 'Create account' },
@@ -39,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'konektado',
+    links: [{ label: 'Visit konektado.app', href: 'https://www.konektado.app/' }],
     role: 'Front-End Developer',
     highlights: [
       'Developed the mobile interface of the marketplace in React Native with Expo.',
@@ -50,13 +55,14 @@ export const projects: Project[] = [
     category: 'Hackathon',
     shortRole: 'front-end developer',
     year: '2026',
-    summary: 'AI-powered marketplace connecting customers with skilled local workers.',
+    summary: 'An app that matches people who need a service with skilled workers nearby.',
     description:
-      'An AI-powered service marketplace that connects customers with skilled local workers. I built the mobile interface for both the customer and worker flows.',
+      'A mobile marketplace for local services. Customers describe the job they need and AI helps match them with a suitable worker; workers set up a profile with their services, area and availability. I worked on the mobile interface.',
     result: '3rd Runner-Up of 40 teams, Top 10 finalist.',
-    tags: ['React Native', 'TypeScript', 'Node.js', 'OpenAI API'],
+    tags: ['React Native', 'TypeScript', 'Expo'],
     images: ['/assets/images/konektado-1.jpg', '/assets/images/konektado-2.jpg'],
     screenType: 'phone',
+    preview: ['/assets/images/konektado/home.jpg', '/assets/images/konektado/finding.jpg'],
     screens: [
       { src: '/assets/images/konektado/welcome.jpg', label: 'Welcome' },
       { src: '/assets/images/konektado/home.jpg', label: 'Home' },
@@ -73,30 +79,35 @@ export const projects: Project[] = [
     slug: 'tingi',
     role: 'Developer',
     highlights: [
+      'Built an AI receipt scanner: Gemini reads a photo of a supplier receipt through a Supabase Edge Function, matches lines to existing products, and returns structured items, with per-minute and daily limits.',
+      'Added a review step to check, edit and add the items to stock, with the suggested price and profit per item shown first.',
       'Built the Android selling screen, including selling bulk packs per piece or by weight.',
       'Tracked stock from stock movements, with low-stock alerts and a shopping list.',
-      'Added an utang ledger for each customer, with partial payments and a running balance.',
-      'Saved sales, stock and utang on the phone so the app keeps working with no internet.',
+      'Added a debt ledger for each customer, with partial payments and a running balance.',
+      'Saved sales, stock and debt on the phone so the app keeps working with no internet.',
     ],
     number: '03',
     title: 'Tingi',
     category: 'Mobile app',
     shortRole: 'full-stack developer',
-    summary: 'Point-of-sale app for our family’s sari-sari store. In progress.',
+    summary: 'A store app that scans supplier receipts, adds the items to stock and shows your profit.',
     description:
-      "A point-of-sale app built for our family's sari-sari store. It records sales, tracks stock down to per-piece tingi and keeps each customer's utang.",
-    result: 'Android app works offline. Cloud sync and the website are next.',
-    tags: ['React Native', 'TypeScript', 'Expo', 'Supabase'],
+      "A point-of-sale app for our family's sari-sari store. Take a photo of a supplier receipt and AI lists the items, suggests a selling price and shows the profit before adding them to stock. It also records sales, sells bulk packs by piece (tingi) and tracks each customer's debt.",
+    result: 'AI receipt scanning built and deployed. Cloud sync and the website are next.',
+    tags: ['React Native', 'TypeScript', 'Expo', 'Supabase', 'Gemini API'],
     images: ['/assets/images/tingi-1.jpg', '/assets/images/tingi-2.jpg'],
     screenType: 'phone',
+    preview: ['/assets/images/tingi/check-receipt.jpg', '/assets/images/tingi/scan-receipt.jpg'],
     screens: [
+      { src: '/assets/images/tingi/check-receipt.jpg', label: 'Check receipt' },
+      { src: '/assets/images/tingi/scan-receipt.jpg', label: 'Scan a receipt' },
       { src: '/assets/images/tingi/sell.jpg', label: 'Sell' },
       { src: '/assets/images/tingi/today.jpg', label: 'Today' },
       { src: '/assets/images/tingi/stock.jpg', label: 'Stock' },
       { src: '/assets/images/tingi/product.jpg', label: 'Product' },
       { src: '/assets/images/tingi/new-product.jpg', label: 'New product' },
       { src: '/assets/images/tingi/shopping-list.jpg', label: 'Shopping list' },
-      { src: '/assets/images/tingi/utang.jpg', label: 'Utang' },
+      { src: '/assets/images/tingi/utang.jpg', label: 'Debt' },
       { src: '/assets/images/tingi/customer.jpg', label: 'Customer ledger' },
       { src: '/assets/images/tingi/history.jpg', label: 'History' },
     ],
@@ -113,9 +124,9 @@ export const projects: Project[] = [
     title: 'Coffee Lens',
     category: 'Machine learning',
     shortRole: 'computer vision & ML',
-    summary: 'Image classifier that identifies coffee bean roast levels.',
+    summary: 'Tells how roasted a coffee bean is from a photo.',
     description:
-      'An image classifier that identifies coffee bean roast levels (green, light and medium) from photos, trained on a dataset I cleaned and preprocessed.',
+      'A machine learning model that looks at a photo of coffee beans and classifies them as green, light or medium roast. I cleaned and prepared the image dataset and tuned the model.',
     tags: ['Python', 'scikit-learn', 'Image classification'],
   },
   {
@@ -130,13 +141,14 @@ export const projects: Project[] = [
     title: 'Horologe',
     category: 'Web system',
     shortRole: 'full-stack web developer',
-    summary: 'E-commerce store for luxury timepieces on a PHP backend.',
+    summary: 'An online store for luxury timepieces, where customers can browse the collection and add pieces to their cart.',
     description:
-      'An e-commerce store for luxury timepieces with product listings, search filtering and a cart, running on a PHP backend.',
+      'An e-commerce website for luxury timepieces. Customers can create an account, search and filter the collection and add timepieces to their cart, backed by PHP and a MySQL database for inventory, accounts and sales.',
     result: 'Normalized MySQL schema for inventory, accounts and sales.',
     tags: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
     images: ['/assets/images/horologe/home.jpg', '/assets/images/horologe/heritage.jpg', '/assets/images/horologe/craft.jpg'],
     screenType: 'web',
+    preview: ['/assets/images/horologe/home.jpg'],
     screens: [
       { src: '/assets/images/horologe/home.jpg', label: 'Home' },
       { src: '/assets/images/horologe/heritage.jpg', label: 'Heritage' },
@@ -147,3 +159,8 @@ export const projects: Project[] = [
     ],
   },
 ]
+
+// the home carousel features these, in this order
+export const featuredProjects = ['rainguard', 'tingi', 'konektado'].flatMap((slug) =>
+  projects.filter((project) => project.slug === slug),
+)

@@ -1,8 +1,10 @@
 import { ArrowLeft } from 'lucide-react'
 import AnimatedContent from '@/components/AnimatedContent'
 import ProjectCard from '@/components/ProjectCard'
+import ProjectSiteLink from '@/components/ProjectSiteLink'
 import { projects } from '@/data/projects'
-import { container } from '@/lib/ui'
+import { caseStudyHref } from '@/hooks/useProjectRoute'
+import { container, projectCard } from '@/lib/ui'
 
 // The full project list, opened from "View all projects" on the home page (/projects).
 export default function AllProjects() {
@@ -23,7 +25,19 @@ export default function AllProjects() {
       </p>
 
       <AnimatedContent className="mt-12 grid gap-5 sm:grid-cols-2" stagger={0.05}>
-        {projects.map((project) => <ProjectCard project={project} key={project.slug} />)}
+        {projects.map((project) => (
+          <div className="relative" key={project.slug}>
+            <a
+              className={`${projectCard} card-glare relative h-105 md:h-120`}
+              href={caseStudyHref(project.slug)}
+              aria-labelledby={`${project.slug}-title`}
+              aria-describedby={`${project.slug}-summary`}
+            >
+              <ProjectCard project={project} />
+            </a>
+            <ProjectSiteLink project={project} />
+          </div>
+        ))}
       </AnimatedContent>
     </section>
   )

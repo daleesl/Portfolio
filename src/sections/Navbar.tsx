@@ -37,7 +37,7 @@ export default function Navbar({ darkMode, onToggleTheme }: NavbarProps) {
         </a>
 
         <div className="flex font-mono text-[11px] uppercase tracking-wide text-slate-500 dark:text-neutral-400">
-          <a className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white" href="/#work">Work</a>
+          <a className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white" href="/#work">Projects</a>
           <a className="hidden min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white min-[470px]:inline-flex" href="/#education">Education</a>
           <a className="inline-flex min-h-11 items-center px-2 transition-colors hover:text-slate-950 dark:hover:text-white" href="/#contact">Contact</a>
         </div>
