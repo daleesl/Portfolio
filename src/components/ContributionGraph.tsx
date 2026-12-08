@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 type Day = { date: string; count: number; level: number }
@@ -16,7 +16,7 @@ const levelClass = [
   'bg-slate-900 dark:bg-white',
 ]
 
-const cell = 'aspect-square w-full rounded-[3px]'
+const cell = 'aspect-square w-full rounded-[2px] sm:rounded-[3px]'
 const weekdayLabels = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 const emptyWeeks = 53
 
@@ -54,7 +54,6 @@ const describe = (day: Day) => {
 // A year of GitHub contributions as a grid of days, styled to match the site.
 export default function ContributionGraph({ username, profileUrl }: { username: string; profileUrl: string }) {
   const [state, setState] = useState<GraphState>({ status: 'loading' })
-  const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -74,11 +73,6 @@ export default function ContributionGraph({ username, profileUrl }: { username: 
 
     return () => controller.abort()
   }, [username])
-
-  // On narrow screens the grid scrolls sideways; start at the most recent weeks.
-  useEffect(() => {
-    if (state.status === 'ready' && scrollRef.current) scrollRef.current.scrollLeft = scrollRef.current.scrollWidth
-  }, [state.status])
 
   if (state.status === 'error') {
     return (
@@ -116,23 +110,23 @@ export default function ContributionGraph({ username, profileUrl }: { username: 
         </a>
       </div>
 
-      <div className="mt-2 overflow-x-auto pb-1" ref={scrollRef}>
+      <div className="mt-2 overflow-x-hidden pb-1">
         <div
-          className={`flex w-full min-w-[715px] gap-2 ${state.status === 'loading' ? 'animate-pulse' : ''}`}
+          className={`flex w-full gap-1.5 sm:gap-2 ${state.status === 'loading' ? 'animate-pulse' : ''}`}
           role="img"
           aria-label={state.status === 'ready' ? `${state.total} GitHub contributions in the last year` : 'Loading GitHub contributions'}
         >
-          <div className="grid grid-rows-7 items-center gap-[3px] pt-5 font-mono text-[9px] leading-[10px] text-slate-500 dark:text-neutral-400" aria-hidden="true">
+          <div className="hidden grid-rows-7 items-center sm:grid gap-[3px] pt-5 font-mono text-[9px] leading-[10px] text-slate-500 dark:text-neutral-400" aria-hidden="true">
             {weekdayLabels.map((label, index) => <span key={index}>{label}</span>)}
           </div>
 
-          <div className="flex-1" aria-hidden="true">
-            <div className="grid h-5 gap-[3px] font-mono text-[9px] text-slate-500 dark:text-neutral-400" style={columns}>
+          <div className="min-w-0 flex-1 pr-3" aria-hidden="true">
+            <div className="grid h-5 gap-px sm:gap-[3px] font-mono text-[9px] text-slate-500 dark:text-neutral-400" style={columns}>
               {months.map((month, index) => (
                 <span className="min-w-0 whitespace-nowrap" key={index}>{month}</span>
               ))}
             </div>
-            <div className="grid grid-flow-col grid-rows-[repeat(7,auto)] gap-[3px]" style={columns}>
+            <div className="grid grid-flow-col grid-rows-[repeat(7,auto)] gap-px sm:gap-[3px]" style={columns}>
               {weeks.flatMap((week, weekIndex) =>
                 Array.from({ length: 7 }, (_, dayIndex) => {
                   const day = week[dayIndex]
