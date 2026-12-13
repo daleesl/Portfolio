@@ -104,7 +104,7 @@ export const toolCategories: ToolCategory[] = [
 // the grey icon groups in the home hero
 export const stackGroups: ToolCategory[] = [
   { title: 'Mobile', tools: pick('Flutter', 'React Native (Expo)', 'Android Studio') },
-  { title: 'Web', tools: pick('React', 'TypeScript', 'Tailwind CSS', 'Vite', 'PHP', 'VS Code') },
+  { title: 'Web', tools: pick('React', 'TypeScript', 'Tailwind CSS', 'Vite', 'PHP') },
   { title: 'Backend & Data', tools: pick('Node.js', 'FastAPI', 'Firebase', 'Supabase', 'MySQL', 'Google Cloud Run') },
   { title: 'ML & AI', tools: pick('Python', 'scikit-learn', 'pandas', 'Jupyter', 'Gemini API') },
 ]
