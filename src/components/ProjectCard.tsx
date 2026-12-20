@@ -3,8 +3,22 @@ import { techIcons } from '@/data/tools'
 import type { Project } from '@/types'
 
 const previewBox = 'relative mt-3 min-h-0 flex-1 overflow-hidden rounded-[10px]'
+// flip to false to revert to the unframed angled preview
+const framedPhonePreview = true
 
-// phone screens in frames, a web page edge to edge, or the number when there is no picture
+const toneClass: Record<NonNullable<Project['previewTone']>, string> = {
+  ocean: 'phone-tone-ocean',
+  sky: 'phone-tone-sky',
+  lime: 'phone-tone-lime',
+}
+
+const layoutPhoneClasses: Record<NonNullable<Project['previewLayout']>, [string, string]> = {
+  'angled-left': ['phone-angled-left-0 android-phone-left-rim', 'phone-angled-left-1 android-phone-right-rim'],
+  'angled-right': ['phone-angled-right-0 android-phone-left-rim', 'phone-angled-right-1 android-phone-right-rim'],
+  fanned: ['phone-fanned-0 android-phone-left-rim', 'phone-fanned-1 android-phone-right-rim'],
+}
+
+// phone screens in angled frames, a web page edge to edge, or the number when there is no picture
 function Preview({ project }: { project: Project }) {
   const pictures = project.preview ?? []
 
@@ -24,17 +38,33 @@ function Preview({ project }: { project: Project }) {
     )
   }
 
+  const layout = project.previewLayout ?? 'angled-left'
+  const stageTone = project.previewTone ? toneClass[project.previewTone] : 'dot-pattern'
+  const frameClasses = layoutPhoneClasses[layout]
+
   return (
-    <span className={`${previewBox} dot-pattern flex justify-center gap-2.5`}>
-      {pictures.map((src, index) => (
-        <img
-          className={`${index > 0 ? 'mt-8' : 'mt-3'} aspect-[1/2] w-[44%] max-w-27 md:max-w-33 self-start rounded-t-2xl border-3 border-b-0 border-slate-800 object-cover object-top dark:border-neutral-700`}
-          src={src}
-          alt=""
-          loading="lazy"
-          draggable={false}
+    <span className={`${previewBox} phone-stage ${framedPhonePreview ? 'phone-stage-framed' : 'pt-1'} ${stageTone} flex justify-center`}>
+      {pictures.slice(0, 2).map((src, index) => (
+        <span
+          className={`android-phone ${frameClasses[index]} aspect-[9/19.5] w-[43%] max-w-[136px] shrink-0 self-start rounded-[18px] p-[3px] md:rounded-[22px] md:p-[4px]`}
           key={src}
-        />
+        >
+          <span className="android-screen relative block size-full overflow-hidden rounded-[14px] bg-neutral-950 md:rounded-[17px]">
+            <img
+              className="block size-full object-cover object-top"
+              src={src}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+            />
+            <span
+              className="pointer-events-none absolute top-[5px] left-1/2 size-[5px] -translate-x-1/2 rounded-full bg-[#09090b] ring-1 ring-white/15 md:top-[6px] md:size-[6px]"
+              aria-hidden="true"
+            />
+            <span className="android-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+          </span>
+        </span>
       ))}
     </span>
   )
@@ -80,7 +110,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <p className="mt-2 line-clamp-4 text-xs leading-[1.55] md:line-clamp-none md:text-sm md:leading-[1.6] text-slate-600 dark:text-neutral-400" id={`${project.slug}-summary`}>
         {project.summary}
       </p>
-      <span className="mt-3 flex items-center gap-2 text-[9px] md:mt-3.5 md:text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-neutral-400">
+      <span className="view-project-label mt-3 flex w-fit items-center gap-2 text-[9px] md:mt-3.5 md:text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500 transition-colors dark:text-neutral-400">
         View project <ArrowUpRight size={12} aria-hidden="true" />
       </span>
     </>

@@ -24,7 +24,9 @@ export const projects: Project[] = [
     tags: ['Flutter', 'Firebase', 'FastAPI', 'XGBoost', 'React'],
     images: ['/assets/images/rainguard-1.jpg', '/assets/images/rainguard-2.jpg'],
     screenType: 'phone',
-    preview: ['/assets/images/rainguard/home.jpg', '/assets/images/rainguard/map.jpg'],
+    preview: ['/assets/images/rainguard/home.jpg', '/assets/images/rainguard/map-flood-hazard.jpg'],
+    previewLayout: 'angled-left',
+    previewTone: 'ocean',
     eventNote: { text: 'MDRRMC Talisay featured our visit', eventSlug: 'rainguard-mdrrmc-talisay' },
     screens: [
       { src: '/assets/images/rainguard/onboarding.jpg', label: 'Onboarding' },
@@ -62,7 +64,9 @@ export const projects: Project[] = [
     tags: ['React Native', 'TypeScript', 'Expo'],
     images: ['/assets/images/konektado-1.jpg', '/assets/images/konektado-2.jpg'],
     screenType: 'phone',
-    preview: ['/assets/images/konektado/home.jpg', '/assets/images/konektado/finding.jpg'],
+    preview: ['/assets/images/konektado/home.jpg', '/assets/images/konektado/welcome.jpg'],
+    previewLayout: 'fanned',
+    previewTone: 'sky',
     screens: [
       { src: '/assets/images/konektado/welcome.jpg', label: 'Welcome' },
       { src: '/assets/images/konektado/home.jpg', label: 'Home' },
@@ -97,7 +101,9 @@ export const projects: Project[] = [
     tags: ['React Native', 'TypeScript', 'Expo', 'Supabase', 'Gemini API'],
     images: ['/assets/images/tingi-1.jpg', '/assets/images/tingi-2.jpg'],
     screenType: 'phone',
-    preview: ['/assets/images/tingi/check-receipt.jpg', '/assets/images/tingi/scan-receipt.png'],
+    preview: ['/assets/images/tingi/check-receipt.jpg', '/assets/images/tingi/sell.png'],
+    previewLayout: 'angled-right',
+    previewTone: 'lime',
     screens: [
       { src: '/assets/images/tingi/check-receipt.jpg', label: 'Check receipt' },
       { src: '/assets/images/tingi/scan-receipt.png', label: 'Scan a receipt' },
