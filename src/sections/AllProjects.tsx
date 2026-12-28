@@ -21,7 +21,7 @@ export default function AllProjects() {
         Selected projects
       </h1>
       <p className="mt-5 max-w-[640px] text-lg leading-8 font-light text-slate-600 dark:text-neutral-400">
-        A capstone, a hackathon finalist, an app for my family's store and coursework across mobile, web and machine learning.
+        A capstone, a hackathon finalist, an app for my family's store, a focus workspace and coursework across mobile, web and machine learning.
       </p>
 
       <AnimatedContent className="mt-12 grid gap-5 sm:grid-cols-2" stagger={0.05}>

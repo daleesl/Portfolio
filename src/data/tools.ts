@@ -129,4 +129,6 @@ export const techIcons: Record<string, Pick<Tool, 'icon'> & { color?: string }> 
   Expo: { icon: SiExpo },
   Supabase: { icon: SiSupabase, color: '#3FCF8E' },
   'Gemini API': { icon: SiGooglegemini, color: '#8E75B2' },
+  'Tailwind CSS': { icon: SiTailwindcss, color: '#06B6D4' },
+  Vite: { icon: SiVite, color: '#646CFF' },
 }
