@@ -23,7 +23,7 @@ export type Project = {
   // Card picture: two phone screens, or one web page shown edge to edge.
   preview?: string[]
   previewLayout?: 'angled-left' | 'angled-right' | 'fanned'
-  previewTone?: 'ocean' | 'sky' | 'lime'
+  previewTone?: 'ocean' | 'sky' | 'lime' | 'alpine' | 'gold'
   // A line on the case study that links to an event.
   eventNote?: { text: string; eventSlug: string }
   links?: { label: string; href: string }[]

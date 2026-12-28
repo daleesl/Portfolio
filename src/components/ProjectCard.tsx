@@ -10,12 +10,20 @@ const toneClass: Record<NonNullable<Project['previewTone']>, string> = {
   ocean: 'phone-tone-ocean',
   sky: 'phone-tone-sky',
   lime: 'phone-tone-lime',
+  alpine: 'phone-tone-alpine',
+  gold: 'phone-tone-gold',
 }
 
 const layoutPhoneClasses: Record<NonNullable<Project['previewLayout']>, [string, string]> = {
   'angled-left': ['phone-angled-left-0 android-phone-left-rim', 'phone-angled-left-1 android-phone-right-rim'],
   'angled-right': ['phone-angled-right-0 android-phone-left-rim', 'phone-angled-right-1 android-phone-right-rim'],
   fanned: ['phone-fanned-0 android-phone-left-rim', 'phone-fanned-1 android-phone-right-rim'],
+}
+
+const layoutWebClasses: Record<NonNullable<Project['previewLayout']>, [string, string]> = {
+  'angled-left': ['web-angled-left-0 web-window-left-rim', 'web-angled-left-1 web-window-right-rim'],
+  'angled-right': ['web-angled-right-0 web-window-left-rim', 'web-angled-right-1 web-window-right-rim'],
+  fanned: ['web-angled-left-0 web-window-left-rim', 'web-angled-left-1 web-window-right-rim'],
 }
 
 // phone screens in angled frames, a web page edge to edge, or the number when there is no picture
@@ -31,9 +39,39 @@ function Preview({ project }: { project: Project }) {
   }
 
   if (project.screenType === 'web') {
+    const layout = project.previewLayout ?? 'angled-left'
+    const stageTone = project.previewTone ? toneClass[project.previewTone] : 'dot-pattern'
+    const frameClasses = layoutWebClasses[layout]
+
     return (
-      <span className={`${previewBox} block`}>
-        <img className="absolute inset-0 size-full object-cover" src={pictures[0]} alt="" loading="lazy" draggable={false} />
+      <span className={`${previewBox} phone-stage phone-stage-framed ${stageTone} block`}>
+        {pictures.slice(0, 2).map((src, index) => (
+          <span
+            className={`web-window ${frameClasses[index]} absolute w-[66%] overflow-hidden rounded-[9px] md:rounded-[11px]`}
+            key={src}
+          >
+            <span
+              className="flex h-[11px] items-center gap-[3px] border-b border-white/10 bg-[#1a1d24] px-[6px] md:h-[13px] md:px-[7px]"
+              aria-hidden="true"
+            >
+              <span className="size-[3px] rounded-full bg-white/30 md:size-[3.5px]" />
+              <span className="size-[3px] rounded-full bg-white/30 md:size-[3.5px]" />
+              <span className="size-[3px] rounded-full bg-white/30 md:size-[3.5px]" />
+              <span className="mx-auto h-[4px] w-[36%] rounded-full bg-white/12 md:h-[4.5px]" />
+            </span>
+            <span className="relative block aspect-[16/9.5] w-full overflow-hidden bg-neutral-950">
+              <img
+                className="block size-full object-cover object-top"
+                src={src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+              <span className="android-sheen pointer-events-none absolute inset-0" aria-hidden="true" />
+            </span>
+          </span>
+        ))}
       </span>
     )
   }
