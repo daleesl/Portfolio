@@ -122,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'axis',
+    links: [{ label: 'Visit dale-axis.vercel.app', href: 'https://dale-axis.vercel.app/' }],
     role: 'Creator & Front-End Developer',
     highlights: [
       'Built a drift-free wall-clock Pomodoro timer with an odometer clock display, custom focus and break durations, and a Document Picture-in-Picture mini-window with fallback.',
